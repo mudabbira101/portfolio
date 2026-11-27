@@ -29,6 +29,6 @@ The contact API already sends mail through Gmail when its server-side environmen
 
 Until these variables are configured, the form intentionally offers a Gmail draft instead of claiming the message was sent. MongoDB is optional and is only used to archive a copy.
 
-The portfolio uses the details and project summaries from the supplied CV. Its CV section has direct open and download links to the original `public/Mudabbir_Ali_CV.pdf` and a link to Mudabbir's LinkedIn. Replace the PDF with an updated copy to publish a new CV.
+The portfolio uses the details and project summaries from the supplied CV. Its CV preview opens at page width, with direct open and download links to the original `public/Mudabbir_Ali_CV.pdf` and a link to Mudabbir's LinkedIn. Replace the PDF with an updated copy to publish a new CV.
 
 For production, run `npm run build`, set `NODE_ENV=production`, `GMAIL_USER`, and `GMAIL_APP_PASSWORD` (plus optional `CONTACT_EMAIL` and `MONGODB_URI`), then start the server with `npm start`.
