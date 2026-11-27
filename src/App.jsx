@@ -1066,7 +1066,7 @@ export default function App() {
             <button className="cv-preview-close" type="button" aria-label="Close CV preview" onClick={() => setCvPreviewOpen(false)}>×</button>
           </div>
         </div>
-        <iframe src={`${profileLinks.cv}#toolbar=1`} title="Mudabbir Ali CV preview" />
+        <iframe src={`${profileLinks.cv}#toolbar=1&zoom=page-width`} title="Mudabbir Ali CV preview" />
       </dialog>
 
       <aside className={`assistant-widget${chatOpen ? " assistant-open" : ""}`} aria-label="Portfolio helper">
