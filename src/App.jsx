@@ -76,6 +76,7 @@ const repoDescriptions = {
 };
 
 const repoProjectDetails = {
+  portfolio: { title: "Mudabbir Ali Portfolio", image: "/project-previews/portfolio.webp" },
   "courier-management-system": { title: "SwiftShip — Courier Management", image: "/project-previews/courier-management.webp" },
   "electronic-store": { title: "Electronic Store", image: "/project-previews/electronic-store.webp" },
   eventeast: { title: "EventEast — Event Management", image: "/project-previews/eventeast.webp" },
