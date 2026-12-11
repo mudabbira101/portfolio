@@ -2,6 +2,8 @@
 
 A responsive portfolio built with MongoDB, Express, React, and Node.js. The dark graphite and lime workshop aesthetic was designed for Mudabbir and takes only broad inspiration from the supplied portfolio reference; it does not reuse its artwork or implementation.
 
+Live site: [mudabbir-ali.vercel.app](https://mudabbir-ali.vercel.app/).
+
 ## Requirements
 
 - Node.js 18 or newer
