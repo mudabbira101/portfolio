@@ -76,13 +76,76 @@ const repoDescriptions = {
 };
 
 const repoProjectDetails = {
-  "courier-management-system": { title: "SwiftShip — Courier Management", image: "/project-previews/courier-management.webp" },
-  "electronic-store": { title: "Electronic Store", image: "/project-previews/electronic-store.webp" },
-  eventeast: { title: "EventEast — Event Management", image: "/project-previews/eventeast.webp" },
-  "greetings-project": { title: "E-Greetings — Digital Cards", image: "/project-previews/greetings-project.webp" },
-  "historical-places": { title: "Historical Places Explorer", image: "/project-previews/historical.webp" },
-  pakistansignlanguage: { title: "Pakistan Sign Language Translator", image: "/project-previews/pakistan-sign-language.jpg" },
+  portfolio: { title: "Mudabbir Ali Portfolio", image: "/project-previews/portfolio.webp", category: "web", technologies: ["React", "JavaScript", "CSS"] },
+  "courier-management-system": { title: "SwiftShip — Courier Management System", image: "/project-previews/courier-management.webp", category: "full-stack", technologies: ["PHP", "MySQL", "JavaScript", "Bootstrap", "CRUD"] },
+  "electronic-store": { title: "ElectroShop — E-Commerce Platform", image: "/project-previews/electronic-store.webp", category: "web", technologies: ["JavaScript", "HTML5", "CSS3", "Bootstrap", "AOS"] },
+  eventeast: { title: "EventEase", image: "/project-previews/eventeast.webp", category: "mobile", technologies: ["Flutter", "Dart", "Firebase", "Role-Based Auth"] },
+  "greetings-project": { title: "E-Greetings — Digital Cards Platform", image: "/project-previews/greetings-project.webp", category: "full-stack", technologies: ["ASP.NET Core", "C#", "EF Core", "SQL Server", "SMTP"] },
+  "historical-places": { title: "Historical Places Explorer", image: "/project-previews/historical.webp", category: "web", technologies: ["HTML5", "CSS3", "Bootstrap", "Responsive Design"] },
+  pakistansignlanguage: { title: "Pakistan Sign Language Translator", image: "/project-previews/pakistan-sign-language.jpg", category: "mobile", technologies: ["Flutter", "Dart", "MediaPipe", "TensorFlow"] },
 };
+
+const projectCaseStudies = {
+  portfolio: {
+    subtitle: "A personal home for my work, skills, and developer journey.",
+    overview: "This portfolio brings my profile, education, skills, projects, CV, and GitHub activity into one place.",
+    features: ["Browse project previews and filter work by category", "See public GitHub repositories and contribution activity", "Preview or download my CV and get in touch"],
+    implementation: "Built with React, JavaScript, and CSS. A small Express API retrieves public GitHub profile, repository, and activity data.",
+  },
+  "courier-management-system": {
+    subtitle: "Courier and shipment workflows for customers, agents, and administrators.",
+    overview: repoDescriptions["courier-management-system"],
+    features: ["Separate customer, agent, and admin workflows", "Courier and shipment management", "CRUD workflows using PHP and MySQL"],
+    implementation: "The project stack lists PHP, MySQL, JavaScript, and Bootstrap.",
+  },
+  "electronic-store": {
+    subtitle: "An online storefront for browsing and buying electronics.",
+    overview: repoDescriptions["electronic-store"],
+    features: ["Browse electronics", "Manage items in a cart", "Complete a checkout flow"],
+    implementation: "Built with JavaScript, HTML5, CSS3, and Bootstrap, with AOS listed for animations.",
+  },
+  eventeast: {
+    subtitle: "An event-management and booking app concept.",
+    overview: "The CV describes an event app focused on registration, scheduling, and Firestore-backed updates.",
+    features: ["Register for events", "View event schedules", "Receive updates backed by Firestore"],
+    implementation: "The mobile project uses Flutter and Dart with Firebase.",
+  },
+  "greetings-project": {
+    subtitle: "A digital greeting-card platform for discovering and sharing personalized cards.",
+    overview: repoDescriptions["greetings-project"],
+    features: ["Discover digital greeting cards", "Personalize and share cards", "Uses the ASP.NET Core, EF Core, SQL Server, and SMTP stack"],
+    implementation: "The repository's listed technologies include ASP.NET Core, C#, EF Core, SQL Server, and SMTP.",
+  },
+  "historical-places": {
+    subtitle: "A responsive guide to historical places and culture.",
+    overview: repoDescriptions["historical-places"],
+    features: ["Explore historic places", "Browse travel and cultural content", "Responsive layouts for different screen sizes"],
+    implementation: "Built with HTML5, CSS3, and Bootstrap.",
+  },
+  pakistansignlanguage: {
+    subtitle: "An in-progress exploration of Pakistan Sign Language translation.",
+    overview: "The CV describes a Flutter front end and a Python recognition backend using MediaPipe and TensorFlow, with Urdu and English as target languages.",
+    features: ["Flutter front-end exploration", "MediaPipe and TensorFlow recognition work", "Urdu and English as target languages"],
+    implementation: "This project is in progress; the described stack includes Flutter, Python, MediaPipe, and TensorFlow.",
+  },
+};
+
+const projectFilters = [
+  { id: "all", label: "All work" },
+  { id: "mobile", label: "Mobile apps" },
+  { id: "web", label: "Web projects" },
+  { id: "full-stack", label: "Full-stack" },
+];
+
+const fallbackGitHubProjects = [
+  { id: "portfolio", name: "portfolio", language: "CSS", stars: 0, description: "Mudabbir Ali's Flutter and MERN stack developer portfolio.", url: `${profileLinks.github}/portfolio` },
+  { id: "courier-management-system", name: "Courier-Management-System", language: "JavaScript", stars: 1, description: repoDescriptions["courier-management-system"], url: `${profileLinks.github}/Courier-Management-System` },
+  { id: "electronic-store", name: "Electronic-Store", language: "HTML", stars: 1, description: repoDescriptions["electronic-store"], url: `${profileLinks.github}/Electronic-Store` },
+  { id: "historical-places", name: "Historical-Places", language: "HTML", stars: 1, description: repoDescriptions["historical-places"], url: `${profileLinks.github}/Historical-Places` },
+  { id: "pakistansignlanguage", name: "PakistanSignLanguage", language: "Dart", stars: 1, description: repoDescriptions.pakistansignlanguage, url: `${profileLinks.github}/PakistanSignLanguage` },
+  { id: "greetings-project", name: "Greetings-Project", language: "HTML", stars: 1, description: repoDescriptions["greetings-project"], url: `${profileLinks.github}/Greetings-Project` },
+  { id: "eventeast", name: "EventEast", language: "Dart", stars: 1, description: repoDescriptions.eventeast, url: `${profileLinks.github}/EventEast` },
+];
 
 function ArrowIcon({ diagonal = false }) {
   return (
@@ -108,27 +171,6 @@ function GithubIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.53v-2.09c-3.1.68-3.76-1.31-3.76-1.31-.5-1.3-1.24-1.65-1.24-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.63 1.2 3.27.92.1-.72.39-1.2.71-1.48-2.48-.28-5.08-1.24-5.08-5.53 0-1.22.44-2.22 1.15-3.01-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.79 1.15 1.79 1.15 3.01 0 4.3-2.6 5.24-5.09 5.51.4.35.76 1.02.76 2.06v3.06c0 .29.2.63.77.52A11.2 11.2 0 0 0 12 .9Z" />
-    </svg>
-  );
-}
-
-function AssistantIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 96 112" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <circle className="assistant-icon-orbit" cx="48" cy="56" r="37" />
-      <path d="M48 15v9" />
-      <circle className="assistant-icon-signal" cx="48" cy="12" r="3" />
-      <circle className="assistant-icon-signal assistant-icon-signal-small" cx="59" cy="8" r="2" />
-      <rect x="12" y="43" width="8" height="22" rx="4" />
-      <rect x="76" y="43" width="8" height="22" rx="4" />
-      <rect x="22" y="30" width="52" height="44" rx="12" />
-      <rect className="assistant-icon-screen" x="30" y="39" width="36" height="25" rx="7" />
-      <circle className="assistant-icon-eye" cx="41" cy="51" r="3" />
-      <circle className="assistant-icon-eye" cx="55" cy="51" r="3" />
-      <rect x="32" y="78" width="32" height="24" rx="8" />
-      <path d="M39 78v-4h18v4" />
-      <circle className="assistant-icon-core" cx="48" cy="89" r="3" />
-      <path d="M37 106h22" />
     </svg>
   );
 }
@@ -242,53 +284,187 @@ function ProfilePortrait({ profile }) {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectCaseStudy({ project, projects, onBack, onSelectProject }) {
+  const slug = project.name.toLowerCase();
+  const projectDetails = repoProjectDetails[slug];
+  const caseStudy = projectCaseStudies[slug];
+  const projectName = projectDetails?.title || project.name.replaceAll("-", " ");
+  const description = repoDescriptions[slug] || project.description;
+  const technologies = projectDetails?.technologies || [project.language].filter(Boolean);
+  const previewHref = projectDetails?.image;
+  const [previewFailed, setPreviewFailed] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
+  const index = projects.findIndex((item) => item.id === project.id);
+  const previousProject = index > 0 ? projects[index - 1] : null;
+  const nextProject = index >= 0 && index < projects.length - 1 ? projects[index + 1] : null;
+
+  const handleShare = async () => {
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({
+          title: projectName,
+          text: `Take a look at ${projectName}.`,
+          url: window.location.href,
+        });
+        setShareStatus("Share sheet opened.");
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(window.location.href);
+        setShareStatus("Case-study link copied.");
+      } else {
+        setShareStatus("Sharing isn't supported in this browser.");
+      }
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+      console.error("Could not share case study:", error);
+      setShareStatus("Could not share this case study. Use the repository link instead.");
+    }
+  };
+
+  return (
+    <div className="case-study-page">
+      <header className="case-study-topbar">
+        <button className="case-study-back" type="button" onClick={onBack}>
+          <span aria-hidden="true">←</span> Back to projects
+        </button>
+        <span className="case-study-breadcrumb">Mudabbir Ali <i>/</i> Project story</span>
+        <div className="case-study-topbar-actions">
+          {shareStatus && <span className="case-study-share-status" role="status">{shareStatus}</span>}
+          <button className="case-study-share" type="button" onClick={handleShare}>Share <ArrowIcon diagonal /></button>
+        </div>
+      </header>
+
+      <main className="case-study-main">
+        <div className="case-study-intro">
+          <p className="case-study-category"><span>{projectDetails?.category || "Web"}</span> Case study</p>
+          <h1 id="case-study-title">{projectName}</h1>
+          <p className="case-study-subtitle">{caseStudy?.subtitle || description || "A project from my public GitHub portfolio."}</p>
+          <div className="case-study-actions">
+            <a href={project.url} target="_blank" rel="noreferrer"><GithubIcon /> Repository <ArrowIcon diagonal /></a>
+            {previewHref && !previewFailed && <a href={previewHref} target="_blank" rel="noreferrer">View preview image <ArrowIcon diagonal /></a>}
+          </div>
+          <div className="case-study-technologies" aria-label={`${projectName} technologies`}>
+            {technologies.map((technology) => <span key={technology}>{technology}</span>)}
+          </div>
+        </div>
+
+        {previewHref && !previewFailed ? (
+          <figure className="case-study-preview">
+            <img src={previewHref} alt={`${projectName} full project preview`} onError={() => setPreviewFailed(true)} />
+            <figcaption>{projectName} · project preview</figcaption>
+          </figure>
+        ) : (
+          <div className="case-study-preview-empty">No preview image is available for this repository.</div>
+        )}
+
+        <section className="case-study-overview">
+          <p className="case-study-section-label"><span>01</span> Overview</p>
+          <div>
+            <h2>Project overview</h2>
+            <p>{caseStudy?.overview || description || "No project overview has been published yet. Visit the repository for the available details."}</p>
+          </div>
+        </section>
+
+        {caseStudy?.features?.length > 0 && (
+          <section className="case-study-features">
+            <p className="case-study-section-label"><span>02</span> What it includes</p>
+            <h2>Project highlights</h2>
+            <ul>
+              {caseStudy.features.map((feature) => <li key={feature}>{feature}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {caseStudy?.implementation && (
+          <section className="case-study-implementation">
+            <p className="case-study-section-label"><span>03</span> Build notes</p>
+            <h2>Tools &amp; approach</h2>
+            <p>{caseStudy.implementation}</p>
+          </section>
+        )}
+
+        <nav className="case-study-pagination" aria-label="Other projects">
+          <button type="button" disabled={!previousProject} onClick={() => previousProject && onSelectProject(previousProject)}>
+            <span>Previous project</span>
+            <strong>{previousProject ? repoProjectDetails[previousProject.name.toLowerCase()]?.title || previousProject.name : "You're at the beginning"}</strong>
+          </button>
+          <button type="button" disabled={!nextProject} onClick={() => nextProject && onSelectProject(nextProject)}>
+            <span>Next project</span>
+            <strong>{nextProject ? repoProjectDetails[nextProject.name.toLowerCase()]?.title || nextProject.name : "You're at the end"}</strong>
+          </button>
+        </nav>
+      </main>
+    </div>
+  );
+}
+
+function ProjectCard({ project, onOpenCaseStudy }) {
   const slug = project.name.toLowerCase();
   const projectDetails = repoProjectDetails[slug];
   const projectName = projectDetails?.title || project.name.replaceAll("-", " ");
   const description = repoDescriptions[slug] || project.description;
+  const technologies = projectDetails?.technologies || [project.language].filter(Boolean);
   const [previewFailed, setPreviewFailed] = useState(false);
+  const previewHref = projectDetails?.image;
 
   return (
     <article className="repo-card">
-      {projectDetails?.image && !previewFailed ? (
-        <div className="repo-preview">
+      <div className="repo-preview">
+        {previewHref && !previewFailed ? (
           <img
-            src={projectDetails.image}
-            alt={`${projectName} project image`}
+            src={previewHref}
+            alt={`${projectName} project preview`}
             loading="lazy"
             decoding="async"
             onError={() => setPreviewFailed(true)}
           />
-          <span>FROM THE PROJECT</span>
-        </div>
-      ) : (
-        <div className="repo-preview repo-preview-fallback" aria-hidden="true"><GithubIcon /></div>
-      )}
+        ) : (
+          <div className="repo-preview-fallback" aria-hidden="true"><GithubIcon /></div>
+        )}
+        {previewHref && !previewFailed && (
+          <div className="repo-preview-actions">
+            <button className="repo-preview-action" type="button" aria-label={`Review ${projectName} case study`} onClick={() => onOpenCaseStudy(project)}>
+              Review <ArrowIcon diagonal />
+            </button>
+            <a className="repo-preview-action repo-preview-action-github" href={project.url} target="_blank" rel="noreferrer">
+              <GithubIcon /> GitHub
+            </a>
+          </div>
+        )}
+      </div>
       <div className="repo-card-content">
-        <div className="repo-card-top">
-          <span className="repo-symbol"><GithubIcon /></span>
-          <span className="repo-language"><i />{project.language || "OPEN SOURCE"}</span>
+        <div className="repo-card-heading">
+          <div>
+            <span className="repo-card-category">{projectDetails?.category || "web"}</span>
+            <h3>{projectName}</h3>
+          </div>
+          <div className="repo-card-actions">
+            {previewHref && !previewFailed && (
+              <button className="repo-icon-link" type="button" onClick={() => onOpenCaseStudy(project)} aria-label={`Review ${projectName} case study`}>
+                <ArrowIcon diagonal />
+              </button>
+            )}
+            <a className="repo-icon-link" href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${projectName} on GitHub`}>
+              <GithubIcon />
+            </a>
+          </div>
         </div>
-        <h3>{projectName}</h3>
         <p>{description || "A project built through hands-on experimentation."}</p>
-        <div className="repo-card-bottom">
-          <span>{project.stars} {project.stars === 1 ? "STAR" : "STARS"}</span>
-          <a href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${projectName} on GitHub`}>
-            OPEN REPOSITORY <ArrowIcon diagonal />
-          </a>
+        <div className="repo-tech-stack" aria-label={`${projectName} technologies`}>
+          {technologies.map((technology) => <span key={technology}>{technology}</span>)}
         </div>
+        <button className="repo-case-study-link" type="button" aria-label={`Review ${projectName} case study`} onClick={() => onOpenCaseStudy(project)}>
+          Review <ArrowIcon />
+        </button>
       </div>
     </article>
   );
 }
 
 const suggestedQuestions = [
-  { label: "30s Pitch", icon: "ϟ", question: "Give me a 30-second pitch about Mudabbir" },
-  { label: "Top Projects", icon: "↗", question: "Tell me about his projects" },
-  { label: "Tech Stack", icon: "⌘", question: "What skills does Mudabbir have?" },
-  { label: "Hire Mudabbir", icon: "+", question: "Is Mudabbir available for a job or collaboration?" },
-  { label: "Direct Contact", icon: "↗", question: "How can I contact him?" },
+  { label: "Projects", question: "Tell me about his projects" },
+  { label: "Skills", question: "What skills does Mudabbir have?" },
+  { label: "Education", question: "Where does Mudabbir study?" },
+  { label: "Contact", question: "How can I contact him?" },
 ];
 
 function getAssistantReply(question) {
@@ -386,6 +562,7 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [overview, setOverview] = useState(null);
   const [projects, setProjects] = useState([]);
+  const [projectFilter, setProjectFilter] = useState("all");
   const [activity, setActivity] = useState([]);
   const [loading, setLoading] = useState(true);
   const [profileError, setProfileError] = useState("");
@@ -393,22 +570,67 @@ export default function App() {
   const [projectsError, setProjectsError] = useState("");
   const [activityError, setActivityError] = useState("");
   const [activeSection, setActiveSection] = useState("home");
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [theme, setTheme] = useState(() => {
     const savedTheme = window.localStorage.getItem("mudabbir-theme-v3");
-    return savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+    return savedTheme === "light" || savedTheme === "dark" ? savedTheme : "light";
   });
   const [menuOpen, setMenuOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [cvPreviewOpen, setCvPreviewOpen] = useState(false);
+  const projectDialogRef = useRef(null);
   const cvDialogRef = useRef(null);
-  const tiltRootRef = useRef(null);
   const [chatInput, setChatInput] = useState("");
   const [chatMessages, setChatMessages] = useState([
-    { role: "assistant", text: "Hi! I'm Mudabbir's portfolio guide. Ask me about his skills, projects, education, CV, or contact details." },
+    { role: "assistant", text: "Hi! Ask me about Mudabbir's projects, skills, education, or contact details." },
   ]);
   const chatMessagesRef = useRef(null);
   const [formState, setFormState] = useState({ status: "idle", message: "" });
+  const projectSource = projectsError ? fallbackGitHubProjects : projects;
+  const visibleProjects = projectSource.filter((project) => {
+    const category = repoProjectDetails[project.name.toLowerCase()]?.category || "web";
+    return projectFilter === "all" || category === projectFilter;
+  });
+
+  const openProjectCaseStudy = (project) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("project", project.name.toLowerCase());
+    window.history.pushState({ portfolioCaseStudy: true }, "", url);
+    setSelectedProject(project);
+  };
+
+  const closeProjectCaseStudy = () => {
+    if (window.history.state?.portfolioCaseStudy) {
+      window.history.back();
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.delete("project");
+    window.history.replaceState(window.history.state, "", url);
+    setSelectedProject(null);
+  };
+
+  const selectCaseStudyProject = (project) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("project", project.name.toLowerCase());
+    window.history.replaceState(window.history.state, "", url);
+    setSelectedProject(project);
+  };
+
+  useEffect(() => {
+    const syncProjectFromUrl = () => {
+      const slug = new URLSearchParams(window.location.search).get("project");
+      if (!slug) {
+        setSelectedProject(null);
+        return;
+      }
+      const project = projectSource.find((item) => item.name.toLowerCase() === slug);
+      if (project) setSelectedProject(project);
+    };
+    syncProjectFromUrl();
+    window.addEventListener("popstate", syncProjectFromUrl);
+    return () => window.removeEventListener("popstate", syncProjectFromUrl);
+  }, [projectSource]);
 
   useEffect(() => {
     const messageList = chatMessagesRef.current;
@@ -423,6 +645,13 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    const dialog = projectDialogRef.current;
+    if (!dialog) return;
+    if (selectedProject && !dialog.open) dialog.showModal();
+    if (!selectedProject && dialog.open) dialog.close();
+  }, [selectedProject]);
+
+  useEffect(() => {
     const dialog = cvDialogRef.current;
     if (!dialog) return;
     if (cvPreviewOpen && !dialog.open) dialog.showModal();
@@ -430,80 +659,10 @@ export default function App() {
   }, [cvPreviewOpen]);
 
   useEffect(() => {
-    const root = tiltRootRef.current;
-    const supportsTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!root || !supportsTilt || prefersReducedMotion) return;
-
-    const tiltSelector = ".repo-card, .skill-card, .activity-metric, .activity-detail-card, .build-note, .education-layout, .fact-card, .portrait-frame";
-    let activeCard = null;
     let frame = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-
-    const clearTilt = () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      activeCard?.classList.remove("is-tilting");
-      activeCard?.style.removeProperty("--tilt-x");
-      activeCard?.style.removeProperty("--tilt-y");
-      activeCard = null;
-    };
-
-    const handlePointerMove = (event) => {
-      if (event.pointerType !== "mouse") return;
-      const card = event.target instanceof Element ? event.target.closest(tiltSelector) : null;
-      if (!card || !root.contains(card)) {
-        clearTilt();
-        return;
-      }
-
-      if (activeCard !== card) {
-        clearTilt();
-        activeCard = card;
-        activeCard.classList.add("is-tilting");
-      }
-
-      const bounds = card.getBoundingClientRect();
-      pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 5;
-      pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * -5;
-      if (!frame) {
-        frame = requestAnimationFrame(() => {
-          activeCard?.style.setProperty("--tilt-x", `${pointerY}deg`);
-          activeCard?.style.setProperty("--tilt-y", `${pointerX}deg`);
-          frame = 0;
-        });
-      }
-    };
-
-    root.addEventListener("pointermove", handlePointerMove, { passive: true });
-    root.addEventListener("pointerleave", clearTilt);
-    return () => {
-      root.removeEventListener("pointermove", handlePointerMove);
-      root.removeEventListener("pointerleave", clearTilt);
-      clearTilt();
-    };
-  }, []);
-
-  useEffect(() => {
-    let frame = 0;
-    const revealSections = document.querySelectorAll("main > section:not(.hero)");
-    const revealVisibleSections = () => {
-      revealSections.forEach((section) => {
-        if (section.classList.contains("is-in-view")) return;
-        const bounds = section.getBoundingClientRect();
-        if (bounds.top < window.innerHeight * 0.9 && bounds.bottom > 0) {
-          section.classList.add("is-in-view");
-        }
-      });
-    };
-    const updateProgress = () => {
-      revealVisibleSections();
+    const updateActiveSection = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-        setScrollProgress(scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) * 100 : 0);
-
         const currentSection = navigation
           .map(([, hash]) => document.querySelector(hash))
           .filter((section) => section && section.getBoundingClientRect().top <= 150)
@@ -512,15 +671,13 @@ export default function App() {
       });
     };
 
-    updateProgress();
-    window.addEventListener("pageshow", revealVisibleSections);
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("pageshow", revealVisibleSections);
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
     };
   }, []);
 
@@ -628,11 +785,9 @@ export default function App() {
   const navigation = [
     ["Home", "#home"],
     ["About", "#about"],
-    ["Education", "#education"],
     ["Skills", "#skills"],
     ["Projects", "#projects"],
     ["Activity", "#activity"],
-    ["Experience", "#notes"],
     ["CV", "#resume"],
     ["Contact", "#contact"],
   ];
@@ -643,7 +798,7 @@ export default function App() {
     { label: "Followers", value: overviewError ? "—" : (overview?.followers ?? 0), icon: "followers" },
     { label: "Languages", value: projectsError ? "—" : new Set(projects.map((project) => project.language).filter(Boolean)).size, icon: "languages" },
   ];
-  const languageColors = ["#f05228", "#10c7b5", "#f0d419", "#8b5cf6", "#38bdf8"];
+  const languageColors = ["#5275c7", "#438b79", "#b58b3b", "#8764b5", "#438aa8"];
   const languageStats = Array.from(
     projects.reduce((counts, project) => {
       if (project.language) counts.set(project.language, (counts.get(project.language) ?? 0) + 1);
@@ -658,10 +813,7 @@ export default function App() {
 
   return (
     <>
-      <div className="reading-progress" aria-hidden="true">
-        <span style={{ transform: `scaleX(${scrollProgress / 100})` }} />
-      </div>
-      <div className="site-shell" ref={tiltRootRef}>
+      <div className="site-shell">
         <header className="site-header">
           <a className="brand" href="#home" aria-label="Mudabbir Ali home"><span>ma</span><i>.</i></a>
           <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
@@ -673,7 +825,7 @@ export default function App() {
           </nav>
           <div className="header-controls">
             <button className="theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
-              <span>{theme === "dark" ? "LIGHT" : "DARK"}</span>
+              <span>{theme === "dark" ? "Light" : "Dark"}</span>
               <i>{theme === "dark" ? "☼" : "◐"}</i>
             </button>
             <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>
@@ -687,16 +839,16 @@ export default function App() {
             <div className="hero-grid">
               <div className="hero-copy">
                 <p className="eyebrow"><span className="status-light" /> MOBILE + WEB DEVELOPMENT <span className="eyebrow-divider">/</span> KARACHI, PK</p>
-                <p className="hero-intro">FLUTTER MOBILE APP &amp; MERN STACK DEVELOPER</p>
                 <h1>Hi, I&apos;m<br /><span>{profile?.name || "Mudabbir Ali"}</span><b>.</b></h1>
-                <div className="role-strip"><span>FOCUS</span><strong>Mobile apps</strong><i /> <strong>Full-stack web</strong></div>
+                <p className="hero-intro">FLUTTER MOBILE APP &amp; MERN STACK DEVELOPER</p>
+                <div className="role-strip"><span>FOCUS</span><strong>Mobile apps</strong><i /><strong>Full-stack web</strong></div>
                 <p className="hero-description">
                   I build cross-platform mobile apps and web experiences—turning ideas into clear, useful products with Flutter and the MERN stack.
                 </p>
                 <div className="hero-actions">
-                  <a className="button button-lime" href="#projects">EXPLORE MY WORK <ArrowIcon /></a>
-                  <button className="button button-outline" type="button" onClick={() => setCvPreviewOpen(true)}><span className="button-eye">◉</span> PREVIEW CV</button>
-                  <a className="button button-quiet" href={profileLinks.cv} download="Mudabbir_Ali_CV.pdf"><DownloadIcon /> DOWNLOAD</a>
+                  <a className="button button-lime" href="#projects">Explore my work <ArrowIcon /></a>
+                  <button className="button button-outline" type="button" onClick={() => setCvPreviewOpen(true)}>Open full CV</button>
+                  <a className="button button-quiet" href={profileLinks.cv} download="Mudabbir_Ali_CV.pdf"><DownloadIcon /> Download PDF</a>
                 </div>
                 <div className="social-links" aria-label="Social profiles">
                   <a href={profileLinks.github} target="_blank" rel="noreferrer"><GithubIcon /><span>GitHub</span></a>
@@ -706,60 +858,21 @@ export default function App() {
               </div>
 
               <div className="hero-visual">
-                <div className="visual-grid" />
-                <div className="hero-orbit" aria-hidden="true">
-                  <span className="orbit-ring orbit-ring-primary"><i /></span>
-                  <span className="orbit-ring orbit-ring-secondary"><i /></span>
-                  <span className="orbit-ring orbit-ring-tertiary"><i /></span>
-                </div>
                 <ProfilePortrait profile={profile} />
-                <span className="orbit-caption orbit-caption-mobile" aria-hidden="true">FLUTTER · DART</span>
-                <span className="orbit-caption orbit-caption-web" aria-hidden="true">MERN · REACT</span>
               </div>
             </div>
             <div className="hero-bottom">
-              <span>INDEPENDENTLY BUILT. ALWAYS ITERATING.</span>
-              <a href="#about">SCROLL TO KNOW MORE <span>↓</span></a>
+              <span>Independently built. Always iterating.</span>
+              <a href="#about">Scroll to know more <span>↓</span></a>
             </div>
           </section>
 
           <section className="about-section section-pad" id="about">
-            <div className="about-constellation" aria-hidden="true">
-              <svg viewBox="0 0 1200 650" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="about-network-line" x1="0" x2="1">
-                    <stop stopColor="#7857ff" stopOpacity=".08" />
-                    <stop offset=".5" stopColor="#32dfff" stopOpacity=".62" />
-                    <stop offset="1" stopColor="#7857ff" stopOpacity=".12" />
-                  </linearGradient>
-                  <filter id="about-network-glow">
-                    <feGaussianBlur stdDeviation="3" result="blur" />
-                    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                  </filter>
-                </defs>
-                <g fill="none" stroke="url(#about-network-line)" strokeWidth="1.2">
-                  <path d="M75 205 190 165 275 220 355 135 455 184 535 115 645 170 760 108 845 158 1000 95 1135 140" />
-                  <path d="M40 355 155 315 255 360 365 285 470 342 570 275 695 340 805 260 930 315 1060 230 1170 280" />
-                  <path d="M190 165 155 315M275 220 255 360M355 135 365 285M455 184 470 342M535 115 570 275M645 170 695 340M760 108 805 260M845 158 930 315M1000 95 1060 230" />
-                  <path d="M320 465 425 405 525 455 625 390 740 448 845 390 950 440" />
-                </g>
-                <g className="about-network-nodes" fill="#55e4ff" filter="url(#about-network-glow)">
-                  <circle cx="75" cy="205" r="3" /><circle cx="190" cy="165" r="4" /><circle cx="275" cy="220" r="3" />
-                  <circle cx="355" cy="135" r="4" /><circle cx="455" cy="184" r="3" /><circle cx="535" cy="115" r="4" />
-                  <circle cx="645" cy="170" r="3" /><circle cx="760" cy="108" r="4" /><circle cx="845" cy="158" r="3" />
-                  <circle cx="1000" cy="95" r="4" /><circle cx="1135" cy="140" r="3" /><circle cx="155" cy="315" r="3" />
-                  <circle cx="255" cy="360" r="4" /><circle cx="365" cy="285" r="3" /><circle cx="470" cy="342" r="4" />
-                  <circle cx="570" cy="275" r="3" /><circle cx="695" cy="340" r="4" /><circle cx="805" cy="260" r="3" />
-                  <circle cx="930" cy="315" r="4" /><circle cx="1060" cy="230" r="3" /><circle cx="425" cy="405" r="3" />
-                  <circle cx="625" cy="390" r="4" /><circle cx="845" cy="390" r="3" />
-                </g>
-              </svg>
-            </div>
-            <SectionHeading eyebrow="ABOUT ME" title="Get To Know" accent="Me" id="about-title" className="about-heading" />
+            <SectionHeading eyebrow="About me" title="Get To Know" accent="Me" id="about-title" className="about-heading" />
             <div className="about-layout">
               <div className="about-photo">
                 <ProfilePortrait profile={profile} />
-                <span className="about-photo-label">KARACHI, PAKISTAN</span>
+                <span className="about-photo-label">Karachi, Pakistan</span>
               </div>
               <div className="about-copy">
                 <h3 className="about-lead">Passionate <span>Flutter &amp; MERN Developer</span> based in Karachi</h3>
@@ -768,21 +881,21 @@ export default function App() {
                 <p>My goal is to create practical software that solves real problems and makes a meaningful difference.</p>
                 <div className="about-stats" aria-label="Profile highlights">
                   <article className="about-stat">
-                    <strong>{loading ? "…" : projectsError ? "—" : projects.length}</strong>
-                    <span>PUBLIC PROJECTS</span>
+                    <strong>{loading ? "…" : projectsError ? fallbackGitHubProjects.length : projects.length}</strong>
+                    <span>Public projects</span>
                   </article>
                   <article className="about-stat">
                     <strong>{skillCount}</strong>
-                    <span>SKILLS &amp; TOOLS</span>
+                    <span>Skills &amp; tools</span>
                   </article>
                   <article className="about-stat">
                     <strong>{profile?.location?.split(",")[0] || "Karachi"}</strong>
-                    <span>BASED IN PAKISTAN</span>
+                    <span>Based in Pakistan</span>
                   </article>
                 </div>
                 <div className="about-actions">
-                  <a className="button button-lime" href={profileLinks.cv} download="Mudabbir_Ali_CV.pdf"><DownloadIcon /> DOWNLOAD CV</a>
-                  <a className="button button-outline" href="#contact">LET&apos;S TALK <ArrowIcon /></a>
+                  <a className="button button-lime" href={profileLinks.cv} download="Mudabbir_Ali_CV.pdf"><DownloadIcon /> Download CV</a>
+                  <a className="button button-outline" href="#contact">Let&apos;s talk <ArrowIcon /></a>
                 </div>
                 {profileError && <p className="data-notice" role="status">{profileError}</p>}
               </div>
@@ -790,34 +903,31 @@ export default function App() {
           </section>
 
           <section className="education-section section-pad" id="education">
-            <SectionHeading eyebrow="CURRENTLY LEARNING" title="Building a solid" accent="foundation." id="education-title" />
+            <SectionHeading eyebrow="Currently learning" title="Building a solid" accent="foundation." description="Learning by building real projects—and building again, a little better." id="education-title" />
             <div className="education-layout">
-              <div className="education-stamp"><span>EDU</span><strong>01</strong><i>→</i></div>
               <div className="education-entry">
-                <span className="education-status"><i /> IN PROGRESS</span>
+                <span className="education-status"><i /> In progress</span>
                 <h3>Software Engineering</h3>
                 <p>Aptech Shahrah-e-Faisal</p>
                 <span className="education-location">Karachi, Pakistan</span>
               </div>
-              <div className="education-divider" />
               <div className="education-entry education-entry-secondary">
-                <span className="education-status">PREVIOUS EDUCATION</span>
+                <span className="education-status">Previous education</span>
                 <h3>Intermediate <span>(2nd Year)</span></h3>
                 <p>SM College</p>
                 <span className="education-location">Karachi, Pakistan</span>
               </div>
               <div className="education-entry education-entry-tertiary">
-                <span className="education-status">MATRICULATION</span>
+                <span className="education-status">Matriculation</span>
                 <h3>Computer Science</h3>
                 <p>Pakistan Foundation School</p>
                 <span className="education-location">Karachi, Pakistan</span>
               </div>
-              <p className="education-aside">Learning by building real projects—and building again, a little better.</p>
             </div>
           </section>
 
           <section className="skills-section section-pad" id="skills">
-            <SectionHeading eyebrow="THE TOOLKIT" title="What I work" accent="with." description="Skills and tools from my CV—grouped by the kinds of things I build." id="skills-title" />
+            <SectionHeading eyebrow="The toolkit" title="What I work" accent="with." description="Skills and tools from my CV—grouped by the kinds of things I build." id="skills-title" />
             <div className="skills-grid">
               {skillGroups.map((group) => (
                 <article className="skill-card" key={group.title}>
@@ -829,39 +939,54 @@ export default function App() {
           </section>
 
           <section className="projects-section section-pad" id="projects">
-            <SectionHeading eyebrow="FROM GITHUB" title="Work in" accent="progress." description="Public repositories, loaded live from my GitHub profile." id="projects-title" />
+            <SectionHeading eyebrow="From GitHub" title="Work in" accent="progress." description="Public repositories, loaded live from my GitHub profile." id="projects-title" />
+            <div className="project-filters" role="group" aria-label="Filter projects">
+              {projectFilters.map((filter) => (
+                <button
+                  className="project-filter"
+                  type="button"
+                  key={filter.id}
+                  aria-pressed={projectFilter === filter.id}
+                  onClick={() => setProjectFilter(filter.id)}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
             {loading ? (
               <div className="data-loading" role="status">Connecting to GitHub…</div>
             ) : projectsError ? (
-              <p className="data-notice" role="status">{projectsError}</p>
+              <>
+                <div className="repo-grid">
+                  {visibleProjects.map((project) => <ProjectCard key={project.id} project={project} onOpenCaseStudy={openProjectCaseStudy} />)}
+                </div>
+                <p className="data-notice" role="status">GitHub is temporarily unavailable; showing saved project previews instead.</p>
+              </>
+            ) : visibleProjects.length ? (
+              <div className="repo-grid">{visibleProjects.map((project) => <ProjectCard key={project.id} project={project} onOpenCaseStudy={openProjectCaseStudy} />)}</div>
             ) : projects.length ? (
-              <div className="repo-grid">{projects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+              <div className="empty-state">No projects in this category. <button type="button" onClick={() => setProjectFilter("all")}>Show all projects</button></div>
             ) : (
               <div className="empty-state">No public GitHub repositories to show right now. <a href={`${profileLinks.github}?tab=repositories`} target="_blank" rel="noreferrer">View GitHub instead <ArrowIcon diagonal /></a></div>
             )}
             <div className="repo-footer">
-              <span>THE CV TELLS A LITTLE MORE</span>
-              <p>FandomVerse · Event Ease · LaptopHarbor · Pakistan Sign Language Translator · Hotel Management System</p>
-              <a href={profileLinks.cv} target="_blank" rel="noreferrer">SEE PROJECT DETAILS IN MY CV <ArrowIcon diagonal /></a>
+              <span>The CV tells a little more</span>
+              <p>{cvProjects.map((project) => project.name).join(" · ")}</p>
+              <a href={profileLinks.cv} target="_blank" rel="noreferrer">See project details in my CV <ArrowIcon diagonal /></a>
             </div>
           </section>
 
           <section className="activity-section section-pad" id="activity">
-            <SectionHeading eyebrow="GITHUB PROFILE" title="Open Source &" accent="Activity" description="Public repository, language, and contribution details from my GitHub profile." id="activity-title" />
+            <SectionHeading eyebrow="GitHub profile" title="Open Source &amp;" accent="Activity" description="Public repository, language, and contribution details from my GitHub profile." id="activity-title" />
             {loading ? (
               <div className="data-loading" role="status">Connecting to GitHub…</div>
             ) : (
               <div className="activity-dashboard">
                 <div className="activity-terminal">
                   <div className="activity-terminal-title">
-                    <span className="terminal-dot terminal-dot-red" />
-                    <span className="terminal-dot terminal-dot-yellow" />
-                    <span className="terminal-dot terminal-dot-green" />
-                    <span className="activity-terminal-prompt">›_</span>
-                    <strong>mudabbir@github-pulse:</strong>
-                    <span>~/activity --stream-live</span>
+                    <strong>mudabbir@github-pulse:</strong><span>~/activity --stream-live</span>
                   </div>
-                  <a href={profileLinks.github} target="_blank" rel="noreferrer">OPEN GITHUB <ArrowIcon diagonal /></a>
+                  <a href={profileLinks.github} target="_blank" rel="noreferrer">Open GitHub <ArrowIcon diagonal /></a>
                 </div>
                 <div className="activity-metrics">
                   {activityStats.map((stat) => (
@@ -876,9 +1001,9 @@ export default function App() {
                 </div>
                 <div className="contribution-card">
                   <div className="contribution-card-heading">
-                    <h3><span aria-hidden="true">⌁</span> Contribution Calendar</h3>
+                    <h3>Contribution calendar</h3>
                     <span className={`contribution-live${activityError ? " is-unavailable" : ""}`}>
-                      {activityError ? "ACTIVITY UNAVAILABLE" : "CONTRIBUTION HISTORY · LAST YEAR"}
+                      {activityError ? "Activity unavailable" : "Contribution history · Last year"}
                     </span>
                   </div>
                   {activityError ? (
@@ -918,7 +1043,7 @@ export default function App() {
                 <div className="activity-detail-grid">
                   <section className="activity-detail-card language-card" aria-labelledby="language-card-title">
                     <div className="activity-detail-heading">
-                      <h3 id="language-card-title"><span aria-hidden="true">✣</span> Languages Across Public Repositories</h3>
+                      <h3 id="language-card-title">Languages across public repositories</h3>
                       <span className="activity-detail-meta">Public repository share</span>
                     </div>
                     {projectsError ? (
@@ -949,8 +1074,8 @@ export default function App() {
                   </section>
                   <section className="activity-detail-card recent-repositories-card" aria-labelledby="recent-repositories-title">
                     <div className="activity-detail-heading">
-                      <h3 id="recent-repositories-title"><span aria-hidden="true">⑂</span> Recent Repository Activity</h3>
-                      <span className="contribution-live">LATEST UPDATES</span>
+                      <h3 id="recent-repositories-title">Recent repository activity</h3>
+                      <span className="contribution-live">Latest updates</span>
                     </div>
                     {projectsError ? (
                       <p className="contribution-notice" role="status">Recent repository updates are temporarily unavailable.</p>
@@ -978,22 +1103,22 @@ export default function App() {
                   </section>
                 </div>
                 <a className="activity-profile-link" href={profileLinks.github} target="_blank" rel="noreferrer">
-                  <span><b>→</b> gh api users/{profileLinks.github.split("/").pop()}/repos?sort=pushed</span>
-                  <strong>View Full GitHub Profile <ArrowIcon diagonal /></strong>
+                  <span>See more of my work</span>
+                  <strong>GitHub profile <ArrowIcon diagonal /></strong>
                 </a>
               </div>
             )}
           </section>
 
           <section className="notes-section section-pad" id="notes">
-            <SectionHeading eyebrow="PROJECT EXPERIENCE" title="Learning by" accent="building." description="A few project notes from academic and personal work—real practice, honest progress." id="notes-title" />
+            <SectionHeading eyebrow="Project experience" title="Learning by" accent="building." description="A few project notes from academic and personal work—real practice, honest progress." id="notes-title" />
             <div className="notes-grid">
               {buildNotes.map((note) => (
                 <article className="build-note" key={note.number}>
-                  <div className="build-note-head"><span>{note.number} / PROJECT EXPERIENCE</span><span>{note.category}</span></div>
+                  <div className="build-note-head"><span>{note.category}</span></div>
                   <h3>{note.title}</h3>
                   <details>
-                    <summary>READ THE NOTE <span>+</span></summary>
+                    <summary>Read the note <span>+</span></summary>
                     <p>{note.text}</p>
                   </details>
                 </article>
@@ -1002,22 +1127,22 @@ export default function App() {
           </section>
 
           <section className="cv-section section-pad" id="resume">
-            <SectionHeading eyebrow="CV & PROFESSIONAL PROFILE" title="View my CV." accent="Connect on LinkedIn." description="Download my CV or find me on LinkedIn." id="cv-title" />
+            <SectionHeading eyebrow="CV &amp; professional profile" title="View my CV." accent="Connect on LinkedIn." description="Download my CV or find me on LinkedIn." id="cv-title" />
             <div className="cv-actions">
-              <button className="button button-outline" type="button" onClick={() => setCvPreviewOpen(true)}><span className="button-eye">◉</span> OPEN FULL CV</button>
-              <a className="button button-lime" href={profileLinks.cv} download="Mudabbir_Ali_CV.pdf"><DownloadIcon /> DOWNLOAD PDF</a>
-              <a className="button button-outline" href={profileLinks.linkedin} target="_blank" rel="noreferrer"><span className="linkedin-mark">in</span> VIEW LINKEDIN <ArrowIcon diagonal /></a>
+              <button className="button button-outline" type="button" onClick={() => setCvPreviewOpen(true)}>Open full CV</button>
+              <a className="button button-lime" href={profileLinks.cv} download="Mudabbir_Ali_CV.pdf"><DownloadIcon /> Download PDF</a>
+              <a className="button button-outline" href={profileLinks.linkedin} target="_blank" rel="noreferrer">View LinkedIn <ArrowIcon diagonal /></a>
             </div>
           </section>
 
           <section className="contact-section section-pad" id="contact">
-            <SectionHeading eyebrow="LET&apos;S MAKE SOMETHING" title="Have an idea?" accent="Say hello." description="For opportunities, collaboration, or just a good conversation." id="contact-title" />
+            <SectionHeading eyebrow="Let&apos;s make something" title="Have an idea?" accent="Say hello." description="For opportunities, collaboration, or just a good conversation." id="contact-title" />
             <div className="contact-grid">
               <div className="contact-direct">
-                <a className="contact-channel" href={`mailto:${profileLinks.email}`}><span>EMAIL</span><strong>{profileLinks.email}</strong><ArrowIcon diagonal /></a>
-                <a className="contact-channel" href={`tel:${profileLinks.phone}`}><span>PHONE</span><strong>+92 318 5430324</strong><ArrowIcon diagonal /></a>
-                <a className="contact-channel" href={profileLinks.linkedin} target="_blank" rel="noreferrer"><span>LINKEDIN</span><strong>mudabbir-ali-6bb241404</strong><ArrowIcon diagonal /></a>
-                <a className="whatsapp-link" href={`${profileLinks.whatsapp}?text=Hi%20Mudabbir%2C%20I%20saw%20your%20portfolio.`} target="_blank" rel="noreferrer"><span>WA</span> MESSAGE ON WHATSAPP <ArrowIcon diagonal /></a>
+                <a className="contact-channel" href={`mailto:${profileLinks.email}`}>                <span>Email</span><strong>{profileLinks.email}</strong><ArrowIcon diagonal /></a>
+                <a className="contact-channel" href={`tel:${profileLinks.phone}`}><span>Phone</span><strong>+92 318 5430324</strong><ArrowIcon diagonal /></a>
+                <a className="contact-channel" href={profileLinks.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>mudabbir-ali-6bb241404</strong><ArrowIcon diagonal /></a>
+                <a className="whatsapp-link" href={`${profileLinks.whatsapp}?text=Hi%20Mudabbir%2C%20I%20saw%20your%20portfolio.`} target="_blank" rel="noreferrer"><span>WA</span> Message on WhatsApp <ArrowIcon diagonal /></a>
                 <p className="contact-note">When Gmail is configured, messages are delivered directly to Mudabbir&apos;s inbox. Otherwise, the form prepares a Gmail draft for you to review and send.</p>
               </div>
               <form className="contact-form" onSubmit={handleContactSubmit}>
@@ -1025,12 +1150,12 @@ export default function App() {
                 <label>Email address<input name="email" type="email" placeholder="you@example.com" maxLength="254" autoComplete="email" required /></label>
                 <label>Your message<textarea name="message" rows="4" placeholder="Tell me a little about it…" maxLength="3000" required /></label>
                 <button className="button button-lime" type="submit" disabled={formState.status === "sending"}>
-                  {formState.status === "sending" ? "SENDING…" : "SEND A MESSAGE"} <ArrowIcon />
+                  {formState.status === "sending" ? "Sending…" : "Send a message"} <ArrowIcon />
                 </button>
                 {formState.message && (
                   <div className={`form-feedback ${formState.status}`} role="status">
                     <p>{formState.message}</p>
-                    {formState.composeUrl && <a className="gmail-draft-link" href={formState.composeUrl} target="_blank" rel="noreferrer">OPEN GMAIL DRAFT <ArrowIcon diagonal /></a>}
+                    {formState.composeUrl && <a className="gmail-draft-link" href={formState.composeUrl} target="_blank" rel="noreferrer">Open Gmail draft <ArrowIcon diagonal /></a>}
                   </div>
                 )}
               </form>
@@ -1040,15 +1165,28 @@ export default function App() {
 
         <footer className="site-footer">
           <a className="brand" href="#home">ma<i>.</i></a>
-          <span>MADE IN KARACHI, PAKISTAN</span>
-          <span>© {new Date().getFullYear()} MUDABBIR ALI</span>
-          <a href={profileLinks.github} target="_blank" rel="noreferrer">GITHUB <ArrowIcon diagonal /></a>
+          <span>Karachi, Pakistan</span>
+          <span>© {new Date().getFullYear()} Mudabbir Ali</span>
+          <a href={profileLinks.github} target="_blank" rel="noreferrer">GitHub <ArrowIcon diagonal /></a>
         </footer>
       </div>
 
-      <a className="floating-whatsapp" href={`${profileLinks.whatsapp}?text=Hi%20Mudabbir%2C%20I%20saw%20your%20portfolio.`} target="_blank" rel="noreferrer" aria-label="Message Mudabbir on WhatsApp">
-        <span>WA</span><b>LET&apos;S CONNECT</b>
-      </a>
+      <dialog
+        className="case-study-dialog"
+        ref={projectDialogRef}
+        aria-labelledby="case-study-title"
+        onClose={closeProjectCaseStudy}
+      >
+        {selectedProject && (
+          <ProjectCaseStudy
+            key={selectedProject.id}
+            project={selectedProject}
+            projects={projectSource}
+            onBack={closeProjectCaseStudy}
+            onSelectProject={selectCaseStudyProject}
+          />
+        )}
+      </dialog>
 
       <dialog
         className="cv-preview-dialog"
@@ -1062,11 +1200,11 @@ export default function App() {
         <div className="cv-preview-header">
           <h2 id="cv-preview-title">Mudabbir Ali — CV</h2>
           <div>
-            <a className="button button-quiet" href={profileLinks.cv} download="Mudabbir_Ali_CV.pdf"><DownloadIcon /> DOWNLOAD PDF</a>
+            <a className="button button-quiet" href={profileLinks.cv} download="Mudabbir_Ali_CV.pdf"><DownloadIcon /> Download PDF</a>
             <button className="cv-preview-close" type="button" aria-label="Close CV preview" onClick={() => setCvPreviewOpen(false)}>×</button>
           </div>
         </div>
-        <iframe src={`${profileLinks.cv}#toolbar=1`} title="Mudabbir Ali CV preview" />
+        <iframe src={`${profileLinks.cv}#toolbar=1&zoom=page-width`} title="Mudabbir Ali CV preview" />
       </dialog>
 
       <aside className={`assistant-widget${chatOpen ? " assistant-open" : ""}`} aria-label="Portfolio helper">
@@ -1076,8 +1214,8 @@ export default function App() {
               <div className="assistant-identity">
                 <span className="assistant-brand-mark">ma</span>
                 <span className="assistant-identity-copy">
-                  <strong>Mudabbir Ali <span className="assistant-verified" aria-label="Portfolio assistant">✓</span></strong>
-                  <span><i className="assistant-light" /> Interactive Portfolio Assistant</span>
+                  <strong>About Mudabbir</strong>
+                  <span>Projects, skills and contact</span>
                 </span>
               </div>
               <button type="button" aria-label="Close portfolio guide" onClick={() => setChatOpen(false)}>×</button>
@@ -1091,11 +1229,8 @@ export default function App() {
               ))}
             </div>
             <div className="assistant-suggestions" aria-label="Quick questions">
-              {suggestedQuestions.map(({ label, icon, question }) => (
-                <button key={label} type="button" onClick={() => sendAssistantQuestion(question)}>
-                  <span aria-hidden="true">{icon}</span>
-                  {label}
-                </button>
+              {suggestedQuestions.map(({ label, question }) => (
+                <button key={label} type="button" onClick={() => sendAssistantQuestion(question)}>{label}</button>
               ))}
             </div>
             <form className="assistant-input" onSubmit={handleAssistantSubmit}>
@@ -1105,13 +1240,9 @@ export default function App() {
             </form>
           </div>
         )}
-        <button className="assistant-trigger" type="button" aria-label={chatOpen ? "Close portfolio guide" : "Ask Bot"} aria-expanded={chatOpen} onClick={() => setChatOpen(!chatOpen)}>
-          <span className="assistant-bot-art" aria-hidden="true">
-            <span className="assistant-bot-spark assistant-bot-spark-one" />
-            <span className="assistant-bot-spark assistant-bot-spark-two" />
-            <AssistantIcon />
-          </span>
-          <span className="assistant-trigger-label">{chatOpen ? "Close Bot" : "Ask Bot"}</span>
+        <button className="assistant-trigger" type="button" aria-label={chatOpen ? "Close portfolio guide" : "Ask about Mudabbir"} aria-expanded={chatOpen} onClick={() => setChatOpen(!chatOpen)}>
+          <span className="assistant-trigger-icon" aria-hidden="true">?</span>
+          <span className="assistant-trigger-label">{chatOpen ? "Close" : "Questions?"}</span>
         </button>
       </aside>
     </>
